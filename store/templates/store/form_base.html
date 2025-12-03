@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{% static 'templatemo-nexaverse.css' %}">
+</head>
+<body>
+  <div class="container" style="padding: 24px;">
+    <div class="header" style="display:flex;align-items:center;justify-content:space-between;">
+      <h1 class="brand-name">{{ title }}</h1>
+      <div>
+        <a href="{% url 'dashboard' %}" class="intro-cta-secondary">Volver al Dashboard</a>
+      </div>
+    </div>
+    {% block form %}
+      <div style="max-width:720px;">
+        <form method="post" enctype="multipart/form-data" style="display:grid;gap:12px;">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button class="intro-cta-primary" type="submit">Guardar</button>
+        </form>
+      </div>
+    {% endblock %}
+  </div>
+  <script src="{% static 'templatemo-nexa-scripts.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Inventario</title>
+  <link rel="stylesheet" href="{% static 'templatemo-nexaverse.css' %}">
+</head>
+<body>
+  <div class="container" style="padding: 24px;">
+    <div class="header" style="display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <h1 class="brand-name">Dashboard</h1>
+        <p class="tagline">Gestiona celulares, accesorios y fundas</p>
+      </div>
+      <div style="display:flex;gap:12px;">
+        <a href="/" class="intro-cta-secondary">Ir a la Home</a>
+        <a href="{% url 'logout' %}" class="intro-cta-secondary">Salir</a>
+      </div>
+    </div>
+
+    <div class="tabs-container" style="margin-top:16px;">
+      <div class="tab-buttons">
+        <a class="tab-btn" href="{% url 'create_cellphone' %}">Agregar Celular</a>
+        <a class="tab-btn" href="{% url 'create_accessory' %}">Agregar Accesorio</a>
+        <a class="tab-btn" href="{% url 'create_case' %}">Agregar Funda</a>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:24px;">
+      <h2 class="section-title">Celulares</h2>
+    </div>
+    <div class="services-list">
+      {% for p in cellphones %}
+        <div class="service-row">
+          <div class="service-row-icon" style="width:96px;height:96px;">
+            {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% endif %}
+          </div>
+          <div class="service-row-content">
+            <h4>{{ p.name }} — ${{ p.price }} — stock {{ p.stock }}</h4>
+            <p>{{ p.description }}</p>
+          </div>
+          <div class="service-row-arrow" style="display:flex;gap:8px;align-items:center;">
+            <a class="intro-cta-secondary" href="{% url 'edit_cellphone' p.pk %}">Editar</a>
+            <form action="{% url 'delete_cellphone' p.pk %}" method="post" onsubmit="return confirm('¿Eliminar?');">
+              {% csrf_token %}
+              <button class="intro-cta-secondary" type="submit">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p>No hay celulares.</p>
+      {% endfor %}
+    </div>
+
+    <div class="section-header" style="margin-top:24px;">
+      <h2 class="section-title">Accesorios</h2>
+    </div>
+    <div class="services-list">
+      {% for a in accessories %}
+        <div class="service-row">
+          <div class="service-row-icon" style="width:96px;height:96px;">
+            {% if a.image %}<img src="{{ a.image.url }}" alt="{{ a.name }}">{% endif %}
+          </div>
+          <div class="service-row-content">
+            <h4>{{ a.name }} — {{ a.category }} — ${{ a.price }} — stock {{ a.stock }}</h4>
+            <p>{{ a.description }}</p>
+          </div>
+          <div class="service-row-arrow" style="display:flex;gap:8px;align-items:center;">
+            <a class="intro-cta-secondary" href="{% url 'edit_accessory' a.pk %}">Editar</a>
+            <form action="{% url 'delete_accessory' a.pk %}" method="post" onsubmit="return confirm('¿Eliminar?');">
+              {% csrf_token %}
+              <button class="intro-cta-secondary" type="submit">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p>No hay accesorios.</p>
+      {% endfor %}
+    </div>
+
+    <div class="section-header" style="margin-top:24px;">
+      <h2 class="section-title">Fundas</h2>
+    </div>
+    <div class="services-list">
+      {% for c in cases %}
+        <div class="service-row">
+          <div class="service-row-icon" style="width:96px;height:96px;">
+            {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.name }}">{% endif %}
+          </div>
+          <div class="service-row-content">
+            <h4>{{ c.name }} — {{ c.phone_model }} — ${{ c.price }} — stock {{ c.stock }}</h4>
+            <p>{{ c.description }}</p>
+          </div>
+          <div class="service-row-arrow" style="display:flex;gap:8px;align-items:center;">
+            <a class="intro-cta-secondary" href="{% url 'edit_case' c.pk %}">Editar</a>
+            <form action="{% url 'delete_case' c.pk %}" method="post" onsubmit="return confirm('¿Eliminar?');">
+              {% csrf_token %}
+              <button class="intro-cta-secondary" type="submit">Eliminar</button>
+            </form>
+          </div>
+        </div>
+      {% empty %}
+        <p>No hay fundas.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <script src="{% static 'templatemo-nexa-scripts.js' %}"></script>
+</body>
+</html>

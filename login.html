@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ingresar</title>
+  <link rel="stylesheet" href="{% static 'templatemo-nexaverse.css' %}">
+</head>
+<body>
+  <div class="container" style="padding:24px;max-width:640px;">
+    <div class="header">
+      <h1 class="brand-name">Ingresar</h1>
+      <p class="tagline">Accede al Dashboard del inventario</p>
+    </div>
+    <form method="post" style="display:grid;gap:12px;">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="intro-cta-primary">Entrar</button>
+    </form>
+    <div style="margin-top:12px;">
+      <a class="intro-cta-secondary" href="/">Volver a la Home</a>
+      <a class="intro-cta-secondary" href="/admin/">Ir al Admin</a>
+    </div>
+  </div>
+  <script src="{% static 'templatemo-nexa-scripts.js' %}"></script>
+</body>
+</html>

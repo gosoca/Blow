@@ -25,7 +25,13 @@ class Accessory(TimeStampedModel):
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
-    category = models.CharField(max_length=60, blank=True)
+    ACCESSORY_CATEGORY_CHOICES = (
+        ("cargadores", "Cargadores"),
+        ("auriculares", "Auriculares"),
+        ("parlantes", "Parlantes"),
+        ("otros", "Otros"),
+    )
+    category = models.CharField(max_length=60, blank=True, choices=ACCESSORY_CATEGORY_CHOICES)
     image = models.ImageField(upload_to="products/accessories/", blank=True, null=True)
 
     def __str__(self):
@@ -35,7 +41,12 @@ class Accessory(TimeStampedModel):
 class Case(TimeStampedModel):
     name = models.CharField(max_length=120)
     phone_model = models.CharField(max_length=120, blank=True)
-    category = models.CharField(max_length=60, blank=True, default="")
+    CASE_CATEGORY_CHOICES = (
+        ("magsafe", "MagSafe"),
+        ("silicon case", "Silicon Case"),
+        ("otras", "Otras"),
+    )
+    category = models.CharField(max_length=60, blank=True, default="", choices=CASE_CATEGORY_CHOICES)
     description = models.TextField(blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.PositiveIntegerField(default=0)
